@@ -1,0 +1,53 @@
+<view class="page-container">
+  <view class="page-header">
+    <view class="header-top">
+      <text class="page-title">历史测试记录</text>
+      <text class="page-subtitle">认知评估报告中心</text>
+    </view>
+    <view class="header-pill">
+      <text class="pill-label">累计报告</text>
+      <text class="pill-value">{{recordList.length}}</text>
+    </view>
+  </view>
+
+  <view class="record-list" wx:if="{{!isEmpty}}">
+    <view
+      class="record-item"
+      wx:for="{{recordList}}"
+      wx:key="recordId"
+      bindtap="goRecordDetail"
+      data-record-id="{{item.recordId}}"
+      data-scale-name="{{item.scaleName}}"
+    >
+      <view class="item-head">
+        <text class="scale-name">{{item.scaleName}}</text>
+        <view class="score-badge">
+          <text class="score-label">得分</text>
+          <text class="score-value">{{item.totalScore}}</text>
+        </view>
+      </view>
+
+      <view class="meta-row">
+        <text class="meta-icon">🕒</text>
+        <text class="meta-text">{{item.testTime}}</text>
+      </view>
+
+      <view class="meta-row">
+        <text class="meta-icon">🏷️</text>
+        <text class="meta-tag">{{item.scaleType || '认知评估'}}</text>
+      </view>
+
+      <view class="detail-row">
+        <text class="detail-text">查看完整分析</text>
+        <text class="detail-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{isEmpty}}">
+    <image src="/images/empty.png" class="empty-image"></image>
+    <view class="empty-text">暂无测试记录</view>
+    <view class="empty-tip">完成首次认知测试后，报告将自动展示在这里</view>
+    <button class="go-test-btn" bindtap="goTest">去做第一次测试</button>
+  </view>
+</view>

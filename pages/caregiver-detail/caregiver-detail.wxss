@@ -1,0 +1,263 @@
+page {
+  background: #f5f7fa;
+}
+
+.page-container {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* ========== 患者信息头部 ========== */
+.patient-header {
+  display: flex;
+  align-items: center;
+  gap: 25rpx;
+  padding: 40rpx 30rpx;
+  background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+  color: #fff;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255,255,255,0.3);
+}
+
+.info {
+  flex: 1;
+}
+
+.name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.detail-item {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.relation-tag {
+  padding: 4rpx 12rpx;
+  background: rgba(255,255,255,0.2);
+  font-size: 22rpx;
+  border-radius: 8rpx;
+}
+
+/* ========== 统计卡片 ========== */
+.stats-container {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx;
+  margin-top: -30rpx;
+}
+
+.stat-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.08);
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.stat-value.normal {
+  color: #67c23a;
+}
+
+.stat-value.mild {
+  color: #e6a23c;
+}
+
+.stat-value.severe {
+  color: #f56c6c;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* ========== 分组 ========== */
+.section {
+  padding: 0 20rpx;
+  margin-top: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.section-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* ========== 空状态 ========== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.empty-icon {
+  width: 180rpx;
+  height: 180rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* ========== 测试记录列表 ========== */
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.record-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.scale-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.level-tag {
+  padding: 6rpx 16rpx;
+  font-size: 22rpx;
+  border-radius: 8rpx;
+}
+
+.level-tag.normal {
+  background: #f0f9ff;
+  color: #67c23a;
+}
+
+.level-tag.mild {
+  background: #fdf6ec;
+  color: #e6a23c;
+}
+
+.level-tag.severe {
+  background: #fef0f0;
+  color: #f56c6c;
+}
+
+.record-score {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+  margin-bottom: 15rpx;
+}
+
+.score-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.score-value {
+  font-size: 48rpx;
+  font-weight: bold;
+}
+
+.score-value.normal {
+  color: #67c23a;
+}
+
+.score-value.mild {
+  color: #e6a23c;
+}
+
+.score-value.severe {
+  color: #f56c6c;
+}
+
+.score-unit {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.record-result {
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  margin-bottom: 15rpx;
+}
+
+.result-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 10rpx;
+}
+
+.result-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.record-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 15rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.test-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.view-detail {
+  font-size: 26rpx;
+  color: #43cea2;
+}
+

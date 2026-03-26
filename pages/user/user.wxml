@@ -1,0 +1,44 @@
+<!--pages/user/user.wxml-->
+<page-meta><navigation-bar title="完善用户信息" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+</page-meta>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <!-- 头像选择 -->
+    <view class="avatar-section">
+      <text class="section-title">个人头像</text>
+      <button open-type="chooseAvatar" bindchooseavatar="onChooseAvatar" class="avatar-btn">
+        <image src="{{avatarUrl || '/pages/images/default-avatar.png'}}" class="avatar" mode="aspectFill"></image>
+        <text class="avatar-tip">点击更换头像</text>
+      </button>
+    </view>
+
+    <!-- 昵称输入 -->
+    <view class="form-item">
+      <text class="label">昵称</text>
+      <input placeholder="请输入昵称" value="{{nickName}}" bindinput="bindNickName" class="input"></input>
+    </view>
+
+    <!-- 年龄输入 -->
+    <view class="form-item">
+      <text class="label">年龄</text>
+      <input placeholder="请输入年龄" value="{{age}}" bindinput="bindAge" type="number" class="input"></input>
+    </view>
+
+    <!-- 性别选择 -->
+    <view class="form-item">
+      <text class="label">性别</text>
+      <picker mode="selector" range="{{genderList}}" bindchange="bindGender" value="{{genderIndex}}">
+        <view class="picker">{{genderList[genderIndex]}}</view>
+      </picker>
+    </view>
+
+    <!-- 手机号输入 -->
+    <view class="form-item">
+      <text class="label">手机号</text>
+      <input placeholder="请输入手机号" value="{{phone}}" bindinput="bindPhone" type="number" maxlength="11" class="input"></input>
+    </view>
+
+    <!-- 保存按钮 -->
+    <button bindtap="saveUserInfo" class="save-btn">保存信息</button>
+  </view>
+</scroll-view>

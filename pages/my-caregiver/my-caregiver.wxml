@@ -1,0 +1,52 @@
+<view class="page-container">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-title">我的家属</text>
+    <text class="header-subtitle">查看监护我的家属</text>
+  </view>
+
+  <!-- 家属列表 -->
+  <view class="content">
+    <view wx:if="{{caregiverList.length === 0}}" class="empty-state">
+      <text class="empty-icon">👨‍👩‍👧</text>
+      <text class="empty-text">暂无家属监护</text>
+      <text class="empty-hint">家属可通过"我要监护患者"功能绑定您</text>
+    </view>
+
+    <view wx:else class="caregiver-list">
+      <view class="caregiver-card" wx:for="{{caregiverList}}" wx:key="caregiverId">
+        <view class="caregiver-info">
+          <image class="avatar" src="{{item.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+          <view class="info-content">
+            <view class="name-row">
+              <text class="name">{{item.caregiverName}}</text>
+              <text class="relation-tag">{{item.relationType}}</text>
+            </view>
+            <view class="detail-row">
+              <text class="detail-item">手机号：{{item.phone}}</text>
+            </view>
+            <view class="time-row">
+              <text class="time-label">绑定时间：</text>
+              <text class="time-value">{{item.bindTime}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="card-actions">
+          <button class="action-btn unbind-btn" bindtap="unbindCaregiver" data-id="{{item.caregiverId}}" data-name="{{item.caregiverName}}">解除绑定</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tips">
+    <text class="tips-icon">💡</text>
+    <view class="tips-content">
+      <text class="tips-title">温馨提示</text>
+      <text class="tips-text">• 家属可以查看您的测试记录</text>
+      <text class="tips-text">• 您可以随时解除绑定关系</text>
+      <text class="tips-text">• 如有绑定请求，请到"绑定通知"页面处理</text>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,76 @@
+<scroll-view scroll-y class="page-wrap">
+  <view class="container">
+    <!-- 顶部进度 -->
+     <!-- 顶部进度 -->
+     <view class="progress-wrap" wx:if="{{questionList.length > 0}}">
+      <view class="progress-text">第 {{currentQIdx + 1}} / {{questionList.length}} 题</view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progressPercent + '%'}};"></view>
+      </view>
+    </view>
+
+    <!-- 题目卡片 -->
+    <view class="question-card" wx:if="{{currentQ.questionContent}}">
+      <view class="question-label">
+        {{currentQ.questionType == 1 || currentQ.questionType == 4 ? '请选择您的答案' : '请输入您的答案'}}
+      </view>
+      <view class="question-content">{{currentQ.questionContent}}</view>
+
+      <!-- 图片展示（如果有图片URL） -->
+      <view class="question-image" wx:if="{{currentQ.imageUrl}}">
+        <image src="{{currentQ.imageUrl}}" mode="aspectFit" class="question-img"></image>
+      </view>
+
+      <!-- 1. 单选题/动态单选题 -->
+      <view class="options-wrap" wx:if="{{(currentQ.questionType == 1 || currentQ.questionType == 4) && currentQ.options && currentQ.options.length > 0}}">
+        <view class="option-card {{item.optionValue == selectedOpt ? 'option-card--active' : ''}}"
+              wx:for="{{currentQ.options}}"
+              wx:key="optionValue"
+              bindtap="selectOption"
+              data-optionvalue="{{item.optionValue}}">
+          <view class="option-radio {{item.optionValue == selectedOpt ? 'option-radio--checked' : ''}}">
+            <view class="option-radio-inner" wx:if="{{item.optionValue == selectedOpt}}"></view>
+          </view>
+          <text class="option-text">{{item.optionContent}}</text>
+        </view>
+      </view>
+
+      <!-- 2. 填空题（单个输入框） -->
+      <view class="input-wrap" wx:if="{{currentQ.questionType == 3 && currentQ.answerType != 'text'}}">
+        <input 
+          class="answer-input" 
+          type="{{currentQ.answerType == 'number' ? 'number' : 'text'}}"
+          placeholder="请输入答案"
+          value="{{inputAnswer}}"
+          bindinput="onInputChange"
+        />
+      </view>
+
+      <!-- 3. 记忆题（多个词输入，逗号分隔） -->
+      <view class="input-wrap" wx:if="{{currentQ.questionType == 2 || (currentQ.questionType == 3 && currentQ.answerType == 'text')}}">
+        <textarea 
+          class="answer-textarea" 
+          placeholder="{{currentQ.questionType == 2 ? '请输入记住的词语，用逗号分隔' : '请输入答案'}}"
+          value="{{inputAnswer}}"
+          bindinput="onInputChange"
+          maxlength="200"
+        />
+        <view class="input-tip" wx:if="{{currentQ.questionType == 2}}">
+          提示：多个词语请用逗号分隔
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无题目数据</text>
+    </view>
+
+    <!-- 底部按钮 -->
+    <view class="btn-wrap" wx:if="{{questionList.length > 0}}">
+      <button class="btn btn-prev" bindtap="prevQuestion" wx:if="{{currentQIdx > 0}}">上一题</button>
+      <button class="btn btn-next" bindtap="nextQuestion">{{isLast ? '提交测试' : '下一题'}}</button>
+    </view>
+  </view>
+</scroll-view>

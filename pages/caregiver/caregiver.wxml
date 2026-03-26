@@ -1,0 +1,95 @@
+<view class="page-container">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-title">家属监护</text>
+    <text class="header-subtitle">关注患者健康状况</text>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tabs">
+    <view class="tab-item {{activeTab === 'patients' ? 'active' : ''}}" data-tab="patients" bindtap="switchTab">
+      <text class="tab-text">我的患者</text>
+    </view>
+    <view class="tab-item {{activeTab === 'bind' ? 'active' : ''}}" data-tab="bind" bindtap="switchTab">
+      <text class="tab-text">绑定患者</text>
+    </view>
+  </view>
+
+  <!-- 患者列表 -->
+  <view class="content" wx:if="{{activeTab === 'patients'}}">
+    <view wx:if="{{patientList.length === 0}}" class="empty-state">
+      <image class="empty-icon" src="/images/empty.png" mode="aspectFit" />
+      <text class="empty-text">暂无绑定的患者</text>
+      <text class="empty-hint">点击"绑定患者"添加监护对象</text>
+    </view>
+
+    <view wx:else class="patient-list">
+      <view class="patient-card" wx:for="{{patientList}}" wx:key="patientId">
+        <view class="patient-info" bindtap="viewPatientDetail" data-id="{{item.patientId}}">
+          <image class="avatar" src="{{item.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+          <view class="info-content">
+            <view class="name-row">
+              <text class="name">{{item.patientName}}</text>
+              <text class="relation-tag">{{item.relationType}}</text>
+            </view>
+            <view class="detail-row">
+              <text class="detail-item">{{item.age}}岁</text>
+              <text class="detail-item">{{item.gender === 1 ? '男' : item.gender === 2 ? '女' : '未知'}}</text>
+            </view>
+            <view class="test-info" wx:if="{{item.lastTestTime}}">
+              <text class="test-label">最近测试：</text>
+              <text class="test-time">{{item.lastTestTime}}</text>
+            </view>
+            <view class="score-row" wx:if="{{item.lastTestScore !== null}}">
+              <text class="score-label">得分：</text>
+              <text class="score-value {{item.assessmentLevel === '正常' ? 'normal' : item.assessmentLevel === '轻度' ? 'mild' : 'severe'}}">
+                {{item.lastTestScore}}分
+              </text>
+              <text class="level-tag {{item.assessmentLevel === '正常' ? 'normal' : item.assessmentLevel === '轻度' ? 'mild' : 'severe'}}">
+                {{item.assessmentLevel}}
+              </text>
+            </view>
+          </view>
+        </view>
+        <view class="card-actions">
+          <button class="action-btn view-btn" bindtap="viewPatientDetail" data-id="{{item.patientId}}">查看详情</button>
+          <button class="action-btn unbind-btn" bindtap="unbindPatient" data-id="{{item.patientId}}" data-name="{{item.patientName}}">解除绑定</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 绑定患者表单 -->
+  <view class="content" wx:if="{{activeTab === 'bind'}}">
+    <view class="bind-form">
+      <view class="form-header">
+        <text class="form-title">绑定患者</text>
+        <text class="form-desc">输入患者手机号发送绑定请求</text>
+      </view>
+
+      <view class="form-item">
+        <text class="label">患者手机号</text>
+        <input class="input" type="number" placeholder="请输入患者的手机号" value="{{bindForm.patientPhone}}" data-field="patientPhone" bindinput="onInputChange" maxlength="11" />
+      </view>
+
+      <view class="form-item">
+        <text class="label">关系类型</text>
+        <picker mode="selector" range="{{relationTypes}}" value="{{relationTypes.indexOf(bindForm.relationType)}}" bindchange="onRelationChange">
+          <view class="picker">{{bindForm.relationType}}</view>
+        </picker>
+      </view>
+
+      <button class="bind-btn" bindtap="bindPatient">发送绑定请求</button>
+
+      <view class="bind-tips">
+        <text class="tips-icon">💡</text>
+        <view class="tips-content">
+          <text class="tips-title">温馨提示</text>
+          <text class="tips-text">• 绑定请求发送后，需要患者确认</text>
+          <text class="tips-text">• 绑定成功后可查看患者的测试记录</text>
+          <text class="tips-text">• 患者可随时解除绑定关系</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

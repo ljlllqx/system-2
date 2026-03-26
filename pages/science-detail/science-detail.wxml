@@ -1,0 +1,19 @@
+<!-- pages/science-detail/science-detail.wxml -->
+<scroll-view class="scrollarea" scroll-y wx:if="{{!detail.videoUrl}}">
+  <!-- 封面图 -->
+  <image 
+    src="{{detail.imageUrl}}" 
+    class="cover-image" 
+    mode="aspectFill"
+  ></image>
+
+  <!-- 详情内容 -->
+  <view class="content">
+    <view class="title">{{detail.title || '加载中...'}}</view>
+    <view class="time">{{detail.createTime || ''}}</view>
+    <view class="desc">{{detail.content || '暂无内容'}}</view>
+  </view>
+</scroll-view>
+
+<!-- 如果有视频链接，使用 web-view 全屏显示 -->
+<web-view wx:else src="{{detail.videoUrl}}"></web-view>

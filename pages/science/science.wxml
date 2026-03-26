@@ -1,0 +1,39 @@
+<page-meta>
+  <navigation-bar 
+    title="科普列表" 
+    background="#ffffff"
+    color="#000000"
+    hidden="{{false}}" 
+  ></navigation-bar>
+</page-meta>
+<!-- 补充style，强制高度生效 -->
+<scroll-view class="scrollarea" scroll-y type="list" style="height: 100%;">
+  <view class="container" wx:if="{{scienceList.length > 0}}">
+    <block wx:for="{{scienceList}}" wx:key="scienceId">
+      <view class="science-item" bindtap="goScienceDetail" data-id="{{item.scienceId}}">
+        <image 
+          src="{{item.imageUrl}}"  
+          class="cover" 
+          mode="aspectFill"  
+          binderror="handleImgError"  
+          data-index="{{index}}"  
+        ></image>
+        <view class="content">
+          <view class="title">{{item.title}}</view>
+          <view class="desc">{{item.content}}</view>
+          <view class="time-wrap">
+            <view class="time">{{item.createTime}}</view>
+            <view class="video-tag" wx:if="{{item.videoUrl && item.videoUrl !== ''}}">
+              <icon type="play" size="16"></icon>
+              <!-- <text>有视频</text> -->
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="empty" wx:else>
+    <text>{{loading ? '加载中...' : '暂无科普文章'}}</text>
+  </view>
+</scroll-view>

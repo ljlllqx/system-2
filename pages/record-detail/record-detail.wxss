@@ -1,0 +1,274 @@
+page {
+  background-color: #f5f7fa;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* ========== 顶部标题栏 ========== */
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 50rpx 30rpx 40rpx;
+  text-align: center;
+  color: #fff;
+}
+.header-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+.header-subtitle {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+/* ========== 内容容器 ========== */
+.content-container {
+  padding: 20rpx 20rpx 180rpx;
+}
+
+/* ========== 基础信息 ========== */
+.info-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.info-row:last-child {
+  border-bottom: none;
+}
+.info-label {
+  font-size: 28rpx;
+  color: #666;
+}
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* ========== 得分卡片 ========== */
+.score-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.3);
+  color: #fff;
+}
+.score-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.score-label {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+.level-badge {
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  background: rgba(255,255,255,0.2);
+}
+.level-normal {
+  background: rgba(76, 175, 80, 0.9);
+}
+.level-mild {
+  background: rgba(255, 193, 7, 0.9);
+}
+.level-moderate {
+  background: rgba(255, 152, 0, 0.9);
+}
+.level-severe {
+  background: rgba(244, 67, 54, 0.9);
+}
+.level-abnormal {
+  background: rgba(244, 67, 54, 0.9);
+}
+.score-main {
+  text-align: center;
+  margin: 30rpx 0;
+}
+.score-value {
+  font-size: 100rpx;
+  font-weight: bold;
+  line-height: 1;
+}
+.score-unit {
+  font-size: 36rpx;
+  margin-left: 10rpx;
+  opacity: 0.9;
+}
+.score-range {
+  text-align: center;
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+/* ========== 各维度得分 ========== */
+.dimension-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25rpx;
+}
+.title-icon {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+.title-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+.dimension-list {
+  margin-top: 20rpx;
+}
+.dimension-item {
+  margin-bottom: 30rpx;
+}
+.dimension-item:last-child {
+  margin-bottom: 0;
+}
+.dimension-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+.dimension-name {
+  font-size: 28rpx;
+  color: #333;
+}
+.dimension-score {
+  font-size: 28rpx;
+  color: #667eea;
+  font-weight: bold;
+}
+.dimension-bar {
+  height: 12rpx;
+  background: #f0f0f0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+.dimension-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+/* ========== 评估结论 ========== */
+.result-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+.result-content {
+  margin-top: 15rpx;
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  border-left: 4rpx solid #667eea;
+}
+.result-text {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.8;
+}
+
+/* ========== 专业建议 ========== */
+.suggestion-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+.suggestion-content {
+  margin-top: 15rpx;
+  padding: 20rpx;
+  background: #fff3e0;
+  border-radius: 12rpx;
+  border-left: 4rpx solid #ff9800;
+}
+.suggestion-text {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.8;
+}
+
+/* ========== 温馨提示 ========== */
+.tips-section {
+  background: #e3f2fd;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+.tips-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1976d2;
+  margin-bottom: 15rpx;
+}
+.tips-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+.tips-item {
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ========== 底部操作按钮 ========== */
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx;
+  background: #fff;
+  box-shadow: 0 -4rpx 12rpx rgba(0,0,0,0.05);
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+.action-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+}
+.btn-secondary {
+  background: #f5f5f5;
+  color: #666;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+.action-btn::after {
+  border: none;
+}

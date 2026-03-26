@@ -1,0 +1,49 @@
+<view class="page-container">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-title">绑定通知</text>
+    <text class="header-subtitle">处理家属绑定请求</text>
+  </view>
+
+  <!-- 通知列表 -->
+  <view class="content">
+    <view wx:if="{{notificationList.length === 0}}" class="empty-state">
+      <text class="empty-icon">🔔</text>
+      <text class="empty-text">暂无通知</text>
+    </view>
+
+    <view wx:else class="notification-list">
+      <view class="notification-card {{item.isRead === 1 ? 'read' : ''}}" wx:for="{{notificationList}}" wx:key="notificationId">
+        <view class="notification-header">
+          <view class="type-badge {{item.type === 1 ? 'bind' : 'system'}}">
+            {{item.type === 1 ? '绑定请求' : '系统通知'}}
+          </view>
+          <text class="time">{{item.createTime}}</text>
+        </view>
+
+        <view class="notification-body">
+          <text class="title">{{item.title}}</text>
+          <text class="content">{{item.content}}</text>
+        </view>
+
+        <!-- 绑定请求操作按钮 -->
+        <view class="notification-actions" wx:if="{{item.type === 1 && item.status === 0}}">
+          <button class="action-btn reject-btn" bindtap="handleBind" data-id="{{item.relatedId}}" data-accept="{{false}}">拒绝</button>
+          <button class="action-btn accept-btn" bindtap="handleBind" data-id="{{item.relatedId}}" data-accept="{{true}}">同意</button>
+        </view>
+
+        <!-- 已处理状态 -->
+        <view class="notification-status" wx:if="{{item.type === 1 && item.status !== 0}}">
+          <text class="status-text {{item.status === 1 ? 'accepted' : 'rejected'}}">
+            {{item.status === 1 ? '✓ 已同意' : '✗ 已拒绝'}}
+          </text>
+        </view>
+
+        <!-- 标记已读按钮 -->
+        <view class="mark-read" wx:if="{{item.isRead === 0}}" bindtap="markAsRead" data-id="{{item.notificationId}}">
+          <text class="mark-read-text">标记为已读</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

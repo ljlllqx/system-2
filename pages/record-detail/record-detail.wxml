@@ -1,0 +1,100 @@
+<scroll-view scroll-y style="height: 100vh; background: #f5f7fa;">
+  <!-- 顶部标题栏 -->
+  <view class="header">
+    <view class="header-title">{{scaleName}}</view>
+    <view class="header-subtitle">认知评估报告</view>
+  </view>
+
+  <!-- 核心内容区 -->
+  <view class="content-container">
+    <!-- 基础信息 -->
+    <view class="info-section">
+      <view class="info-row">
+        <text class="info-label">测试编号</text>
+        <text class="info-value">#{{recordDetail.recordId}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">测试时间</text>
+        <text class="info-value">{{recordDetail.testTime}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">量表类型</text>
+        <text class="info-value">{{scaleName}}</text>
+      </view>
+    </view>
+
+    <!-- 得分卡片（视觉重点） -->
+    <view class="score-card">
+      <view class="score-header">
+        <text class="score-label">总分</text>
+        <view class="level-badge level-{{recordDetail.levelClass}}">
+          {{recordDetail.assessmentLevel}}
+        </view>
+      </view>
+      <view class="score-main">
+        <text class="score-value">{{recordDetail.totalScore}}</text>
+        <text class="score-unit">分</text>
+      </view>
+      <view class="score-range">
+        满分：{{recordDetail.totalScoreMax}}分 | 及格：{{recordDetail.passScore}}分
+      </view>
+    </view>
+
+    <!-- 各维度得分 -->
+    <view class="dimension-section" wx:if="{{dimensionList.length > 0}}">
+      <view class="section-title">
+        <text class="title-icon">📊</text>
+        <text class="title-text">各维度得分</text>
+      </view>
+      <view class="dimension-list">
+        <view class="dimension-item" wx:for="{{dimensionList}}" wx:key="name">
+          <view class="dimension-header">
+            <text class="dimension-name">{{item.name}}</text>
+            <text class="dimension-score">{{item.score}}分</text>
+          </view>
+          <view class="dimension-bar">
+            <view class="dimension-fill" style="width: {{item.percent}}%"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 评估结论 -->
+    <view class="result-section">
+      <view class="section-title">
+        <text class="title-icon">📋</text>
+        <text class="title-text">评估结论</text>
+      </view>
+      <view class="result-content">
+        <text class="result-text">{{recordDetail.assessmentResult}}</text>
+      </view>
+    </view>
+
+    <!-- 专业建议 -->
+    <view class="suggestion-section">
+      <view class="section-title">
+        <text class="title-icon">💡</text>
+        <text class="title-text">专业建议</text>
+      </view>
+      <view class="suggestion-content">
+        <text class="suggestion-text">{{recordDetail.suggestion}}</text>
+      </view>
+    </view>
+
+    <!-- 温馨提示 -->
+    <view class="tips-section">
+      <view class="tips-title">温馨提示</view>
+      <view class="tips-content">
+        <text class="tips-item">• 本测试结果仅供参考，不能作为诊断依据</text>
+        <text class="tips-item">• 如有疑虑，请及时前往正规医院神经内科就诊</text>
+        <text class="tips-item">• 建议定期进行认知功能评估，及早发现问题</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作按钮 -->
+  <view class="bottom-actions">
+    <button class="action-btn btn-secondary" bindtap="shareReport">分享报告</button>
+    <button class="action-btn btn-primary" bindtap="goBack">返回</button>
+  </view>
+</scroll-view>

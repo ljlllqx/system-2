@@ -1,0 +1,150 @@
+<!-- pages/index/index.wxml -->
+<page-meta>
+  <navigation-bar title="阿尔茨海默症关爱助手" back="{{false}}" color="white" background="#4a9b82"></navigation-bar>
+</page-meta>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="index-container">
+    <!-- 用户信息卡片 -->
+    <view class="user-card" wx:if="{{hasUserInfo}}">
+      <view class="user-info">
+        <image src="{{userInfo.avatarUrl || '/pages/images/default-avatar.png'}}" class="user-avatar" mode="aspectFill"></image>
+        <view class="user-details">
+          <text class="user-name">{{userInfo.nickName || '用户'}}</text>
+          <text class="user-desc">用心守护，温暖陪伴</text>
+        </view>
+      </view>
+      <button bindtap="logout" class="logout-btn">退出</button>
+    </view>
+
+    <!-- 快捷功能区 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="title-text">快捷功能</text>
+        <view class="title-line"></view>
+      </view>
+      
+      <view class="func-grid">
+        <view class="func-card" bindtap="goHealthQA">
+          <view class="func-icon-wrapper health-qa">
+            <image src="/pages/images/science.png" class="func-icon"></image>
+          </view>
+          <view class="func-info">
+            <text class="func-name">健康知识问答</text>
+            <text class="func-desc">AI 解答阿尔茨海默症疑问</text>
+          </view>
+        </view>
+        <view class="func-card" bindtap="goTest">
+          <view class="func-icon-wrapper test">
+            <image src="/pages/images/test.png" class="func-icon"></image>
+          </view>
+          <view class="func-info">
+            <text class="func-name">认知测试</text>
+            <text class="func-desc">专业评估认知功能</text>
+          </view>
+        </view>
+
+        <view class="func-card" bindtap="goReport">
+          <view class="func-icon-wrapper report">
+            <image src="/pages/images/report.png" class="func-icon"></image>
+          </view>
+          <view class="func-info">
+            <text class="func-name">测试报告</text>
+            <text class="func-desc">查看历史测试结果</text>
+          </view>
+        </view>
+
+        <view class="func-card" bindtap="goScience">
+          <view class="func-icon-wrapper science">
+            <image src="/pages/images/science.png" class="func-icon"></image>
+          </view>
+          <view class="func-info">
+            <text class="func-name">科普知识</text>
+            <text class="func-desc">了解健康资讯</text>
+          </view>
+        </view>
+
+        <view class="func-card" bindtap="goReminder">
+          <view class="func-icon-wrapper reminder">
+            <image src="/pages/images/reminder.png" class="func-icon"></image>
+          </view>
+          <view class="func-info">
+            <text class="func-name">我的提醒</text>
+            <text class="func-desc">管理日程安排</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 个人中心 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="title-text">个人中心</text>
+        <view class="title-line"></view>
+      </view>
+      
+      <view class="func-grid">
+        <view class="func-card" bindtap="goProfile">
+          <view class="func-icon-wrapper profile">
+            <image src="/pages/images/user.png" class="func-icon"></image>
+          </view>
+          <view class="func-info">
+            <text class="func-name">完善信息</text>
+            <text class="func-desc">个人健康档案</text>
+          </view>
+        </view>
+
+        <view class="func-card" bindtap="goEditUserInfo">
+          <view class="func-icon-wrapper user">
+            <image src="/pages/images/user.png" class="func-icon"></image>
+          </view>
+          <view class="func-info">
+            <text class="func-name">基础信息</text>
+            <text class="func-desc">昵称头像设置</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 家属功能 -->
+    <view class="section">
+      <view class="section-title">
+        <text class="title-text">家属功能</text>
+        <view class="title-line"></view>
+      </view>
+      
+      <view class="func-grid">
+        <view class="func-card" bindtap="goCaregiver">
+          <view class="func-icon-wrapper caregiver">
+            <image src="/pages/images/family.png" class="func-icon"></image>
+          </view>
+          <view class="func-info">
+            <text class="func-name">我要监护患者</text>
+            <text class="func-desc">家属绑定患者查看记录</text>
+          </view>
+        </view>
+
+        <view class="func-card" bindtap="goMyCaregiver">
+          <view class="func-icon-wrapper my-caregiver">
+            <image src="/pages/images/family.png" class="func-icon"></image>
+          </view>
+          <view class="func-info">
+            <text class="func-name">我的家属</text>
+            <text class="func-desc">查看监护我的家属</text>
+          </view>
+        </view>
+
+        <view class="func-card" bindtap="goNotifications">
+          <view class="func-icon-wrapper notification">
+            <image src="/pages/images/bell.png" class="func-icon"></image>
+          </view>
+          <view class="func-info">
+            <text class="func-name">绑定通知</text>
+            <text class="func-desc">处理家属绑定请求</text>
+            <view class="badge" wx:if="{{unreadCount > 0}}">{{unreadCount}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

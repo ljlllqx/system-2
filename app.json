@@ -1,0 +1,27 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/user/user",
+    "pages/test/test",
+    "pages/report/report",
+    "pages/science/science",
+    "pages/reminder/reminder",
+    "pages/science-detail/science-detail",
+    "pages/scale-select/scale-select",
+    "pages/record-detail/record-detail",
+    "pages/profile/profile",
+    "pages/caregiver/caregiver",
+    "pages/caregiver-detail/caregiver-detail",
+    "pages/my-caregiver/my-caregiver",
+    "pages/notifications/notifications",
+    "pages/health-qa/health-qa"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "阿尔茨海默症认知评估",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json"
+}

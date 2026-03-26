@@ -1,0 +1,72 @@
+<!--pages/reminder/reminder.wxml-->
+<view class="page-wrapper">
+  <!-- 固定在顶部的添加按钮 -->
+  <view class="header-fixed">
+    <button bindtap="showAddReminder" class="add-btn">+ 添加提醒</button>
+  </view>
+
+  <!-- 可滚动的提醒列表 -->
+  <scroll-view class="scrollarea" scroll-y>
+    <view class="container">
+      <view class="reminder-list" wx:if="{{reminderList.length > 0}}">
+        <view class="reminder-item {{item.isRead ? 'read' : ''}}"
+              wx:for="{{reminderList}}"
+              wx:key="reminderId">
+          <view class="item-header">
+            <text class="item-title">{{item.title || (item.typeStr + '提醒')}}</text>
+            <text class="item-type">{{item.typeStr}}</text>
+          </view>
+          <view class="item-content">{{item.content}}</view>
+          <view class="item-time">{{item.reminderTimeStr}}</view>
+          <view class="item-actions">
+            <button wx:if="{{!item.isRead}}" bindtap="markAsRead" data-id="{{item.reminderId}}" class="btn-read">标记已读</button>
+            <button bindtap="deleteReminder" data-id="{{item.reminderId}}" class="btn-delete">删除</button>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty" wx:else>
+        <text>暂无提醒，点击上方添加</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 添加提醒弹窗 -->
+<view class="modal" wx:if="{{showModal}}">
+  <view class="modal-mask" bindtap="hideModal" catchtouchmove="true"></view>
+  <view class="modal-content">
+    <view class="modal-title">添加提醒</view>
+    <input placeholder="提醒标题（选填）" bindinput="bindTitle" value="{{title}}" class="modal-input" />
+    <input placeholder="提醒内容（必填）" bindinput="bindContent" value="{{content}}" class="modal-input" />
+    <picker mode="selector" range="{{typeOptions}}" range-key="label" bindchange="bindType" value="{{type - 1}}">
+      <view class="picker">类型：{{type === 1 ? '用药提醒' : '测试提醒'}}</view>
+    </picker>
+    <!-- 方案1：使用 datetime picker（如果这个不工作，请使用方案2） -->
+    <!-- <picker mode="datetime" bindchange="bindReminderTime" bindtap="onPickerTap" start="{{today}}">
+      <view class="picker">
+        <text wx:if="{{timeSelected}}">提醒时间：{{reminderTime}}</text>
+        <text wx:else class="placeholder">点击选择提醒时间</text>
+      </view>
+    </picker> -->
+
+    <!-- 方案2：分开选择日期和时间（如果方案1不工作，请注释掉方案1，启用方案2） -->
+    <picker mode="date" bindchange="bindReminderDate" start="{{todayDate}}">
+      <view class="picker">
+        <text wx:if="{{reminderDate}}">日期：{{reminderDate}}</text>
+        <text wx:else class="placeholder">点击选择日期</text>
+      </view>
+    </picker>
+    <picker mode="time" bindchange="bindReminderTimeOnly" start="{{todayTime}}">
+      <view class="picker">
+        <text wx:if="{{reminderTimeOnly}}">时间：{{reminderTimeOnly}}</text>
+        <text wx:else class="placeholder">点击选择时间</text>
+      </view>
+    </picker>
+   
+    <view class="modal-btn">
+      <button bindtap="hideModal" class="cancel-btn">取消</button>
+      <button bindtap="addReminder" class="confirm-btn">确认</button>
+    </view>
+  </view>
+</view>

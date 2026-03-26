@@ -1,0 +1,32 @@
+<!--pages/scale-select/scale-select.wxml-->
+<view class="container">
+  <!-- 量表列表 -->
+  <view class="scale-list">
+    <!-- MMSE量表 -->
+    <view class="scale-item" bindtap="gotoTest" data-scaleid="1">
+      <image class="scale-img" src="/pages/images/mmse.png" mode="aspectFill"></image>
+      <view class="scale-info">
+        <view class="scale-name">MMSE（简易精神状态检查表）</view>
+        <view class="scale-desc">快速评估认知功能，适用于老年认知筛查</view>
+      </view>
+    </view>
+
+    <!-- MoCA量表 -->
+    <view class="scale-item" bindtap="gotoTest" data-scaleid="2">
+      <image class="scale-img" src="/pages/images/moca.png" mode="aspectFill"></image>
+      <view class="scale-info">
+        <view class="scale-name">MoCA（蒙特利尔认知评估量表）</view>
+        <view class="scale-desc">敏感检测轻度认知障碍，覆盖多认知领域</view>
+      </view>
+    </view>
+
+    <!-- ADL量表 -->
+    <view class="scale-item" bindtap="gotoTest" data-scaleid="3">
+      <image class="scale-img" src="/pages/images/adl.png" mode="aspectFill"></image>
+      <view class="scale-info">
+        <view class="scale-name">ADL（日常生活能力量表）</view>
+        <view class="scale-desc">评估老年人独立生活能力，包含6大维度</view>
+      </view>
+    </view>
+  </view>
+</view>

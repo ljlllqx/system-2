@@ -1,0 +1,105 @@
+<!-- pages/health-qa/health-qa.wxml -->
+<view class="qa-page">
+
+  <!-- 顶部英雄区 -->
+  <view class="hero-section">
+    <text class="hero-icon">🧠</text>
+    <text class="hero-title">健康知识问答</text>
+    <text class="hero-subtitle">专业 AI 助手，解答阿尔茨海默症相关疑问</text>
+  </view>
+
+  <!-- 快捷问题 -->
+  <view class="quick-section">
+    <text class="quick-label">常见问题</text>
+    <scroll-view class="quick-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+      <view class="quick-list">
+        <view
+          class="quick-tag"
+          wx:for="{{quickQuestions}}"
+          wx:key="index"
+          bindtap="useQuickQuestion"
+          data-question="{{item}}"
+        ><text>{{item}}</text></view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 对话区：高度由 JS 计算后通过 style 写死 -->
+  <scroll-view
+    class="chat-area"
+    scroll-y="true"
+    scroll-into-view="{{scrollToId}}"
+    scroll-with-animation="true"
+    style="height: {{chatHeight}}px;"
+  >
+    <view class="empty-hint" wx:if="{{messages.length === 0}}">
+      <text class="empty-icon">💬</text>
+      <text class="empty-text">有任何关于阿尔茨海默症的疑问，\n都可以向我提问</text>
+    </view>
+
+    <block wx:for="{{messages}}" wx:key="id">
+      <!-- 用户消息 -->
+      <view class="msg-row msg-user" wx:if="{{item.role === 'user'}}" id="msg-{{item.id}}">
+        <view class="msg-bubble bubble-user">
+          <text class="msg-text">{{item.content}}</text>
+        </view>
+        <view class="avatar avatar-user"><text>我</text></view>
+      </view>
+
+      <!-- AI 消息 -->
+      <view class="msg-row msg-ai" wx:if="{{item.role === 'ai'}}" id="msg-{{item.id}}">
+        <view class="avatar avatar-ai"><text>AI</text></view>
+        <view class="msg-bubble bubble-ai bubble-loading" wx:if="{{item.loading}}">
+          <view class="dots">
+            <view class="dot d1"></view>
+            <view class="dot d2"></view>
+            <view class="dot d3"></view>
+          </view>
+        </view>
+        <view class="msg-bubble bubble-ai md-body" wx:if="{{!item.loading}}">
+          <block wx:for="{{item.segments}}" wx:key="index" wx:for-item="seg">
+            <text class="md-heading" wx:if="{{seg.type === 'heading'}}">{{seg.content}}
+</text>
+            <view class="md-list-row" wx:if="{{seg.type === 'list'}}">
+              <text class="md-bullet">•</text>
+              <text class="md-list-text">{{seg.content}}</text>
+            </view>
+            <view class="md-list-row" wx:if="{{seg.type === 'ordered'}}">
+              <text class="md-num">{{seg.num}}.</text>
+              <text class="md-list-text">{{seg.content}}</text>
+            </view>
+            <view class="md-br" wx:if="{{seg.type === 'br'}}"></view>
+            <view class="md-para" wx:if="{{seg.type === 'paragraph'}}">
+              <block wx:for="{{seg.parts}}" wx:key="index" wx:for-item="part">
+                <text class="md-bold" wx:if="{{part.bold}}">{{part.text}}</text>
+                <text class="md-normal" wx:if="{{!part.bold}}">{{part.text}}</text>
+              </block>
+            </view>
+          </block>
+        </view>
+      </view>
+    </block>
+    <view id="chat-bottom" style="height:24rpx"></view>
+  </scroll-view>
+
+  <!-- 底部输入栏 -->
+  <view class="input-bar">
+    <input
+      class="input-box"
+      value="{{inputValue}}"
+      bindinput="onInput"
+      placeholder="请输入您的健康问题..."
+      placeholder-class="input-ph"
+      maxlength="500"
+      confirm-type="send"
+      bindconfirm="sendMessage"
+      disabled="{{loading}}"
+      adjust-position="{{false}}"
+      cursor-spacing="16"
+    />
+    <view class="send-btn {{loading ? 'btn-loading' : ''}}" bindtap="sendMessage">
+      <text>{{loading ? '…' : '发送'}}</text>
+    </view>
+  </view>
+
+</view>

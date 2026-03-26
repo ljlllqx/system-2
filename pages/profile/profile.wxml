@@ -1,0 +1,114 @@
+<scroll-view scroll-y class="page-container">
+  <view class="header">
+    <text class="header-title">完善个人信息</text>
+    <text class="header-subtitle">帮助我们更好地为您服务</text>
+  </view>
+
+  <view class="form-container">
+    <!-- 基础信息 -->
+    <view class="section">
+      <view class="section-title">基础信息</view>
+      
+      <view class="form-item">
+        <text class="label required">真实姓名</text>
+        <input class="input" placeholder="请输入真实姓名" value="{{userInfo.realName}}" data-field="realName" bindinput="onInputChange" />
+      </view>
+
+      <view class="form-item">
+        <text class="label required">年龄</text>
+        <input class="input" type="number" placeholder="请输入年龄" value="{{userInfo.age}}" data-field="age" bindinput="onInputChange" />
+      </view>
+
+      <view class="form-item">
+        <text class="label">性别</text>
+        <picker mode="selector" range="{{genderOptions}}" value="{{userInfo.gender}}" bindchange="onGenderChange">
+          <view class="picker">{{genderOptions[userInfo.gender]}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">出生日期</text>
+        <picker mode="date" value="{{userInfo.birthDate}}" end="{{currentDate}}" bindchange="onBirthDateChange">
+          <view class="picker">{{userInfo.birthDate || '请选择出生日期'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label required">教育程度</text>
+        <picker mode="selector" range="{{educationOptions}}" value="{{userInfo.educationLevel}}" bindchange="onEducationChange">
+          <view class="picker">{{educationOptions[userInfo.educationLevel]}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 健康信息 -->
+    <view class="section">
+      <view class="section-title">健康信息</view>
+
+      <view class="form-item">
+        <text class="label">是否有家族病史</text>
+        <radio-group class="radio-group" bindchange="onFamilyHistoryChange">
+          <label class="radio-item">
+            <radio value="0" checked="{{userInfo.hasFamilyHistory === 0}}" />
+            <text>否</text>
+          </label>
+          <label class="radio-item">
+            <radio value="1" checked="{{userInfo.hasFamilyHistory === 1}}" />
+            <text>是</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-item">
+        <text class="label">主要症状</text>
+        <checkbox-group bindchange="onSymptomChange">
+          <label class="checkbox-item" wx:for="{{symptomOptions}}" wx:key="*this">
+            <checkbox value="{{item}}" checked="{{userInfo.symptoms.indexOf(item) > -1}}" />
+            <text>{{item}}</text>
+          </label>
+        </checkbox-group>
+      </view>
+
+      <view class="form-item">
+        <text class="label">慢性疾病</text>
+        <checkbox-group bindchange="onDiseaseChange">
+          <label class="checkbox-item" wx:for="{{diseaseOptions}}" wx:key="*this">
+            <checkbox value="{{item}}" checked="{{userInfo.chronicDiseases.indexOf(item) > -1}}" />
+            <text>{{item}}</text>
+          </label>
+        </checkbox-group>
+      </view>
+
+      <view class="form-item">
+        <text class="label">当前用药</text>
+        <textarea class="textarea" placeholder="请输入当前用药情况（如：降压药，每日一次）" value="{{userInfo.currentMedication}}" data-field="currentMedication" bindinput="onInputChange" maxlength="500" />
+      </view>
+    </view>
+
+    <!-- 紧急联系人 -->
+    <view class="section">
+      <view class="section-title">紧急联系人</view>
+
+      <view class="form-item">
+        <text class="label">联系人姓名</text>
+        <input class="input" placeholder="请输入紧急联系人姓名" value="{{userInfo.emergencyContact}}" data-field="emergencyContact" bindinput="onInputChange" />
+      </view>
+
+      <view class="form-item">
+        <text class="label">联系人电话</text>
+        <input class="input" type="number" placeholder="请输入紧急联系人电话" value="{{userInfo.emergencyPhone}}" data-field="emergencyPhone" bindinput="onInputChange" />
+      </view>
+    </view>
+
+    <!-- 提示信息 -->
+    <view class="tips">
+      <text class="tips-icon">💡</text>
+      <text class="tips-text">您的个人信息将被严格保密，仅用于提供更好的服务</text>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="bottom-actions">
+    <button class="save-btn" bindtap="saveProfile">保存信息</button>
+  </view>
+</scroll-view>

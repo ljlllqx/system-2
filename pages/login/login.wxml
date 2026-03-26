@@ -1,0 +1,80 @@
+<!--pages/login/login.wxml-->
+<view class="page-container">
+  <!-- 顶部装饰 -->
+  <view class="header-decoration">
+    <text class="app-title">阿尔茨海默症关爱助手</text>
+    <text class="app-subtitle">用心守护，温暖陪伴</text>
+  </view>
+
+  <!-- 微信登录 -->
+  <view class="wx-login-card">
+    <text class="card-title">微信快捷登录</text>
+    
+    <!-- 头像选择 -->
+    <view class="avatar-section">
+      <button open-type="chooseAvatar" bindchooseavatar="onChooseAvatar" class="avatar-btn">
+        <image src="{{avatarUrl || '/pages/images/default-avatar.png'}}" class="avatar" mode="aspectFill"></image>
+      </button>
+      <text class="avatar-tip">点击选择头像</text>
+    </view>
+
+    <!-- 昵称输入（可选） -->
+    <view class="input-group">
+      <text class="input-label">昵称</text>
+      <input 
+        type="nickname" 
+        placeholder="不填写将自动生成昵称" 
+        value="{{nickName}}" 
+        bindinput="onNicknameInput"
+        bindblur="onNicknameBlur"
+        class="nickname-input"
+        placeholder-class="placeholder"
+        maxlength="20"
+      />
+      <!-- <text class="input-hint">💡 可点击"使用微信昵称"快速填写</text> -->
+    </view>
+
+    <!-- 登录按钮 -->
+    <button bindtap="wxLogin" class="wx-login-btn">
+      <text class="btn-icon">✓</text>
+      微信登录
+    </button>
+  </view>
+
+  <!-- 分割线 -->
+  <!-- <view class="divider">
+    <view class="divider-line"></view>
+    <text class="divider-text">或</text>
+    <view class="divider-line"></view>
+  </view> -->
+
+  <!-- 账号密码登录 -->
+  <!-- <view class="account-login-card">
+    <text class="card-title">账号密码登录</text>
+    
+    <view class="input-group">
+      <text class="input-label">手机号</text>
+      <input 
+        placeholder="请输入手机号" 
+        bindinput="bindPhone" 
+        type="number" 
+        maxlength="11"
+        class="text-input"
+        placeholder-class="placeholder"
+      />
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">密码</text>
+      <input 
+        placeholder="请输入密码" 
+        bindinput="bindPwd" 
+        password
+        class="text-input"
+        placeholder-class="placeholder"
+      />
+    </view>
+
+    <button bindtap="accountLogin" class="account-login-btn">登录</button> -->
+  <!-- </view> -->
+</view>

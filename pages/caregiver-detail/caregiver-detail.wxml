@@ -1,0 +1,75 @@
+<view class="page-container">
+  <!-- 患者信息卡片 -->
+  <view class="patient-header">
+    <image class="avatar" src="{{patientInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+    <view class="info">
+      <text class="name">{{patientInfo.patientName}}</text>
+      <view class="detail-row">
+        <text class="detail-item">{{patientInfo.age}}岁</text>
+        <text class="detail-item">{{patientInfo.gender === 1 ? '男' : patientInfo.gender === 2 ? '女' : '未知'}}</text>
+        <text class="relation-tag">{{patientInfo.relationType}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-container">
+    <view class="stat-card">
+      <text class="stat-value">{{recordList.length}}</text>
+      <text class="stat-label">测试次数</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value {{latestScore >= 27 ? 'normal' : latestScore >= 21 ? 'mild' : 'severe'}}">
+        {{latestScore !== null ? latestScore : '--'}}
+      </text>
+      <text class="stat-label">最新得分</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{latestLevel || '--'}}</text>
+      <text class="stat-label">评估等级</text>
+    </view>
+  </view>
+
+  <!-- 测试记录列表 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">测试记录</text>
+      <text class="section-count">共 {{recordList.length}} 条</text>
+    </view>
+
+    <view wx:if="{{recordList.length === 0}}" class="empty-state">
+      <image class="empty-icon" src="/images/empty.png" mode="aspectFit" />
+      <text class="empty-text">暂无测试记录</text>
+    </view>
+
+    <view wx:else class="record-list">
+      <view class="record-card" wx:for="{{recordList}}" wx:key="recordId" bindtap="viewRecordDetail" data-id="{{item.recordId}}">
+        <view class="record-header">
+          <text class="scale-name">{{item.scaleName}}</text>
+          <text class="level-tag {{item.assessmentLevel === '正常' ? 'normal' : item.assessmentLevel === '轻度' ? 'mild' : 'severe'}}">
+            {{item.assessmentLevel}}
+          </text>
+        </view>
+        
+        <view class="record-score">
+          <text class="score-label">得分：</text>
+          <text class="score-value {{item.assessmentLevel === '正常' ? 'normal' : item.assessmentLevel === '轻度' ? 'mild' : 'severe'}}">
+            {{item.totalScore}}
+          </text>
+          <text class="score-unit">分</text>
+        </view>
+
+        <view class="record-result">
+          <text class="result-label">评估结果：</text>
+          <text class="result-text">{{item.assessmentResult}}</text>
+        </view>
+
+        <view class="record-footer">
+          <text class="test-time">{{item.testTime}}</text>
+          <text class="view-detail">查看详情 ></text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
